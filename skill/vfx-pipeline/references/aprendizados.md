@@ -10,9 +10,10 @@ Situação: `testado`, `lido em fonte` ou `suposição`.
 - testado: `rbxasset://` de uma subpasta do `content` do Studio carrega em `Texture`,
   `DetailContent` e `WarpContent`, sem upload.
 - testado: o HLSL novo compila na UE 5.8.
-- não testado: PNG gerado pela Unreal com o HLSL novo (o editor ainda tinha o módulo
-  antigo; os testes usaram a porta numpy), rolagem e rotação animadas, celular, jogo
-  publicado.
+- testado: depois de reiniciar o editor, `generate_textures` com o HLSL novo deu PNGs a
+  menos de 1 nível (de 255) em média da porta numpy usada nos testes de partícula (no
+  detalhe, 0,82% dos pixels diferem mais de 10); 6/6 testes do toolset passaram.
+- não testado: rolagem e rotação animadas, celular, jogo publicado.
 
 ## 2026-12-10 (revisão com skills de Roblox e Unreal, testes pelos MCPs)
 - testado: `VFX.luau` em Play com modelos de teste: teto, reuso, corte por distância,
