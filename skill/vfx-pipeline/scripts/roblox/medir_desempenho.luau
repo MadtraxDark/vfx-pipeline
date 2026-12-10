@@ -7,6 +7,13 @@ local ANCORA = "VFX_Ancora"
 local RS = game:GetService("RunService")
 local Stats = game:GetService("Stats")
 
+-- Falha logo se as Stats nao puderem ser lidas, em vez de reportar 0 ms.
+-- A doc oficial nao informa a unidade de Render*FrameTime; o script assume segundos.
+-- Confira os valores contra o MicroProfiler antes de confiar nos ms.
+assert(pcall(function()
+	return Stats.RenderGPUFrameTime + Stats.RenderCPUFrameTime
+end), "nao foi possivel ler Stats.RenderGPUFrameTime/RenderCPUFrameTime")
+
 local function medir(versao)
 	local modulo = pasta.VFX:Clone() -- copia nova = pool limpo
 	modulo.Parent = pasta
@@ -25,10 +32,8 @@ local function medir(versao)
 		if t > 2 then
 			soma += dt
 			n += 1
-			pcall(function()
-				gpu += Stats.RenderGPUFrameTime
-				cpu += Stats.RenderCPUFrameTime
-			end)
+			gpu += Stats.RenderGPUFrameTime
+			cpu += Stats.RenderCPUFrameTime
 		end
 	end)
 	while t < 8 do task.wait() end

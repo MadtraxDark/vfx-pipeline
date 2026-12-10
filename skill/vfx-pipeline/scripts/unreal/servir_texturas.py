@@ -1,8 +1,11 @@
-# Serve em 127.0.0.1:8765, por 3 minutos, SOMENTE os PNGs *_final.png de Saved/VFXExport/texturas
+# Serve em 127.0.0.1:8765, por 3 minutos, SOMENTE os PNGs VFX_*.png de Saved/VFXExport/final
+# (a PASTA_SAIDA de montar_alfa.py e do flipbook)
 import unreal, os, time, http.server
 
-BASE = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()) + 'VFXExport/texturas/'
-DADOS = {'/' + n.replace('_final', ''): open(BASE + n, 'rb').read() for n in os.listdir(BASE) if n.endswith('_final.png')}
+PREFIXO = 'VFX_'  # mesmo prefixo maiusculo que montar_alfa.py grava
+BASE = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()) + 'VFXExport/final/'
+DADOS = {'/' + n: open(BASE + n, 'rb').read() for n in os.listdir(BASE) if n.startswith(PREFIXO) and n.endswith('.png')}
+assert DADOS, 'nenhum ' + PREFIXO + '*.png em ' + BASE
 
 class H(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
