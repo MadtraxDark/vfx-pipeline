@@ -81,9 +81,11 @@ na captura.
 - Enquadre o efeito no centro: `flipbook_do_atlas.py` usa só a metade central de cada
   quadro (pixels 128 a 383 dos 512).
 
-## Texturas procedurais (`scripts/unreal/gerar_texturas.py`)
-Material unlit com nó Custom (HLSL: ruído tileável, fbm, celular) e parâmetro `Mode`,
-desenhado em render target RGBA8 e exportado em PNG.
+## Texturas procedurais (`scripts/unreal/vfx_pipeline/gerador.hlsl`)
+Material unlit com nó Custom (HLSL: ruído tileável, fbm) e parâmetro `Mode`, desenhado em
+render target RGBA8 e exportado em PNG. O shader fica só no `gerador.hlsl`, lido a cada
+chamada por `gerar_texturas.py` e pelo toolset: copie a pasta `vfx_pipeline/` junto. Editar
+o `.hlsl` não exige reiniciar o editor.
 
 | Mode | Nome | Tamanho | Uso |
 |---|---|---|---|
@@ -99,6 +101,35 @@ salvar o projeto antes e depois, e não rode com PIE ativo (`IsPIERunning`).
 
 O warp guarda dados, não cor: 0,5 precisa sair como 128. Se sair perto de 188, o export
 aplicou gamma sRGB; `montar_alfa.py` avisa quando isso acontece.
+
+## Aprovar as texturas no olho (`testado`)
+Tamanho e alfa certos não bastam. Antes do upload:
+1. `python scripts/pos/inspecionar.py texturas final folha.png` e **abra a imagem**.
+2. Procure: miolo branco chapado, simetria torta, canvas desperdiçado (`raio_max` baixo),
+   emenda nas tileáveis (`emenda_x/y` bem acima de 1,5) e alfa na borda.
+3. Teste em partícula (abaixo e em `roblox.md`), com erosão em várias idades.
+
+Defeitos que só a imagem mostrou, e a correção:
+
+| Textura | Defeito | Correção |
+|---|---|---|
+| detalhe | quase toda branca e amarela; no Detail lavava a partícula | base escura, veios finos |
+| warp | média 135, empurrava para um lado | `montar_alfa.py` recentra em 127,5 |
+| clarao | torto, pontas até 69% do raio, núcleo em disco duro | 12 raios repartidos, núcleo suave |
+| anel | "quebrado" saía quase inteiro | máscara de falhas por ângulo |
+| brasa | miolo estourado; erosão 0,8 ainda deixava um bloco sólido | sem ganho de 1,5, alfa em degradê |
+
+Iterar fora do editor funciona: uma porta numpy do HLSL ficou a menos de 1 nível (de 255)
+em média do PNG da Unreal. Confirme sempre na engine.
+
+### No Niagara
+`testado` com material translúcido unlit (`textura × ParticleColor`), emissor
+`SimpleSpriteBurst`, `Lifetime` alto, `StartPIE` em Simulate e `CaptureViewport`:
+- no editor sem Simulate o burst não aparece na captura;
+- a exposição automática deixa cor 1 preta contra o céu: `Color` do emissor precisa de
+  valores na casa dos milhares;
+- `CaptureViewport` funciona com a janela minimizada e exige `captureTransform` e
+  `annotations` preenchidos.
 
 ## Pós-processamento (Python no PC)
 Dependências em `scripts/pos/requirements.txt`; `scripts/pos/test_pos.py` confere o

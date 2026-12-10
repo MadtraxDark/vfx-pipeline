@@ -38,7 +38,8 @@ Responda em português do Brasil.
 1. **Inspecionar** o efeito atual no Studio e capturar o "antes".
 2. **Definir a leitura** do efeito: o que o jogador precisa entender em 0,1 s.
 3. **Produzir na Unreal** (Niagara + material procedural) só o que as texturas atuais não dão.
-4. **Pós-processar** (alfa, tonemap, borda) e olhar a imagem antes de enviar.
+4. **Pós-processar** (alfa, tonemap, borda), gerar a folha com `scripts/pos/inspecionar.py`,
+   olhar a imagem e testar em partícula sem upload (`references/roblox.md`).
 5. **Enviar** ao Roblox. Upload é permanente: confira o arquivo e diga para qual conta vai.
 6. **Montar uma versão nova**, sem apagar a anterior (`Nome`, `Nome_V2`, ...).
 7. **Comparar no Play** com quadros congelados (`scripts/roblox/comparar_quadros.luau`):

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-10 (qualidade das texturas)
+- Texturas refeitas após inspeção visual e teste em partícula: detalhe, clarao, anel e
+  brasa; `montar_alfa.py` recentra o warp e não aplica mais ganho na brasa.
+- O shader virou arquivo único (`vfx_pipeline/gerador.hlsl`).
+- Novo: `scripts/pos/inspecionar.py` (folha de contato e métricas).
+- Referências: como aprovar texturas, testar no Roblox sem upload e projetar para
+  erosão, Detail e Warp.
+
 ## 2026-12-10 (toolset da Unreal)
 - Novo: `scripts/unreal/vfx_pipeline/` (toolset `VFXPipelineTools`: gerar texturas,
   exportar textura, servir PNGs) com testes e `init_unreal.py`. Testado na 5.8.

@@ -16,16 +16,21 @@ for n in ['detalhe', 'warp', 'clarao', 'anel', 'brasa']:
     if n in ('detalhe', 'warp'):
         a[..., 3] = 255
         # 0,5 (128) = sem deslocamento; perto de 188 indica gamma sRGB aplicado no export
-        if n == 'warp' and not all(90 < a[..., i].mean() < 165 for i in (0, 1)):
-            print('AVISO: warp com R/G longe de 128; confira o gamma do export', file=sys.stderr)
+        if n == 'warp':
+            if not all(90 < a[..., i].mean() < 165 for i in (0, 1)):
+                print('AVISO: warp com R/G longe de 128; confira o gamma do export', file=sys.stderr)
+            else:
+                # o ruido finito deixa a media fora de 128, o que empurra as particulas para um lado
+                for i in (0, 1):
+                    a[..., i] = np.clip(a[..., i] + 127.5 - a[..., i].mean(), 0, 255)
     else:
         g = a[..., 0] / 255
         h, w = g.shape
         y, x = np.mgrid[0:h, 0:w]
         r = np.hypot((x + 0.5) / w * 2 - 1, (y + 0.5) / h * 2 - 1)
         if n == 'brasa':
+            # sem ganho: o alfa precisa variar para o AlphaErosion dissolver aos poucos
             g = g * np.clip((0.92 - r) / 0.45, 0, 1)
-            g = np.clip(g * 1.5, 0, 1)
         g = g * np.clip((1.0 - r) / 0.06, 0, 1)
         a[..., :3] = 255
         a[..., 3] = g * 255

@@ -2,6 +2,18 @@
 
 Situação: `testado`, `lido em fonte` ou `suposição`.
 
+## 2026-12-10 (validação visual das cinco texturas)
+- testado: as texturas passavam em tamanho e alfa, mas tinham defeitos visíveis em quatro
+  das cinco, mais viés no warp. Tabela em `unreal.md`.
+- testado: texturas corrigidas em partícula no Niagara (clarao, anel, brasa) e no
+  ParticleEmitter (as cinco, com Detail, Warp e AlphaErosion), antes e depois lado a lado.
+- testado: `rbxasset://` de uma subpasta do `content` do Studio carrega em `Texture`,
+  `DetailContent` e `WarpContent`, sem upload.
+- testado: o HLSL novo compila na UE 5.8.
+- não testado: PNG gerado pela Unreal com o HLSL novo (o editor ainda tinha o módulo
+  antigo; os testes usaram a porta numpy), rolagem e rotação animadas, celular, jogo
+  publicado.
+
 ## 2026-12-10 (revisão com skills de Roblox e Unreal, testes pelos MCPs)
 - testado: `VFX.luau` em Play com modelos de teste: teto, reuso, corte por distância,
   versão desconhecida cai em V1, escala 2.

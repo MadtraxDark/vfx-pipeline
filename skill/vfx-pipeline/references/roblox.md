@@ -83,6 +83,17 @@ na checagem de distância (`testado`).
 
 Teste também sobre fundo claro e escuro: efeito aditivo some em céu claro.
 
+## Testar textura sem upload (`testado` no Studio 0.750)
+Upload é permanente. Antes dele, copie os PNGs para uma subpasta de
+`%LOCALAPPDATA%\Roblox\Versions\version-...\content\` (a versão que tem
+`RobloxStudioBeta.exe`) e use `rbxasset://SUBPASTA/arquivo.png` em `Texture`,
+`DetailContent` e `WarpContent`. Só existe naquele PC: apague a subpasta depois e nunca
+grave esse caminho no place.
+- Teste em Play, no datamodel Client: nada persiste.
+- Se o jogo controla a câmera, fixe a sua com `BindToRenderStep` em prioridade acima de
+  `Last`; atribuir `CurrentCamera.CFrame` uma vez é sobrescrito.
+- `Lifetime` longo, `Speed` 0 e `Emit(1)` congelam a partícula para a captura.
+
 ## Medir
 `scripts/roblox/medir_desempenho.luau` (Client): ~30 impactos por segundo, lê FPS,
 `Stats.RenderGPUFrameTime` e `RenderCPUFrameTime`.

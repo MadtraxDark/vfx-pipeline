@@ -48,4 +48,12 @@ with tempfile.TemporaryDirectory() as tmp:
     anel = np.array(Image.open(os.path.join(sai, f'{prefixo}anel.png')))
     assert anel[32, 32, 3] == 255 and anel[0, 0, 3] == 0
 
+    # warp fora de 128 sai recentrado; brasa sai sem ganho, para o alfa continuar em degrade
+    Image.new('RGBA', (64, 64), (140, 115, 255, 0)).save(os.path.join(ent, 'vfx_warp.png'))
+    Image.new('RGBA', (64, 64), (128, 128, 128, 0)).save(os.path.join(ent, 'vfx_brasa.png'))
+    rodar('montar_alfa.py', ent, sai)
+    warp = np.array(Image.open(os.path.join(sai, f'{prefixo}warp.png')))
+    assert all(127 <= warp[..., i].mean() <= 128 for i in (0, 1))
+    assert np.array(Image.open(os.path.join(sai, f'{prefixo}brasa.png')))[32, 32, 3] == 128
+
 print('ok')
