@@ -27,7 +27,7 @@ fundo.Parent = f
 local idades = { 0.04, 0.10, 0.18, 0.28, 0.45 }
 local linhas = { { ORIGINAL }, { NOVA }, { NOVA, true } }
 local colunas = {}
-for i in idades do
+for i = 1, #idades do
 	colunas[i] = {}
 	for linha, spec in linhas do
 		local p = Instance.new("Part")

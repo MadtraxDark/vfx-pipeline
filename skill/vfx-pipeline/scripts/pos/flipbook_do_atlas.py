@@ -1,4 +1,6 @@
 """Atlas EXR 4x4 (quadros de 512) do Niagara Baker -> flipbook PNG 1024 para o Roblox.
+Descarta o quadro 0 do atlas, entao o 16o quadro do flipbook sai vazio (transparente).
+Requer OpenEXR >= 3.3 (API OpenEXR.File); veja requirements.txt.
 Uso: python flipbook_do_atlas.py atlas.exr saida.png"""
 import sys
 import numpy as np

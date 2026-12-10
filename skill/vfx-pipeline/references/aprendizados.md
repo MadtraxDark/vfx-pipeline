@@ -3,6 +3,11 @@
 Situação: `testado`, `lido em fonte` ou `suposição`.
 
 ## 2026-12-10
+- testado: `montar_alfa.py` e `flipbook_do_atlas.py` com entradas sintéticas (`test_pos.py`).
+- testado (lendo o código): o servidor de texturas procurava `*_final.png`, nome que nenhum
+  script gerava; corrigido para `final/VFX_*.png`.
+- lido em fonte: Detail compõe depois da erosão; pixels erodidos não são descartados.
+- lido em fonte: UnreliableRemoteEvent descarta pacotes acima de 1000 bytes.
 - atenção: o repositório no GitHub é público; `projetos/` e imagens de jogos ficam só locais.
 - testado: os 19 recursos renderizam no Studio com o beta ligado.
 - testado: em qualidade gráfica 1 a distorção não apareceu (um teste).

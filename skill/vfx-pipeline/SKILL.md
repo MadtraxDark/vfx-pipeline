@@ -27,8 +27,11 @@ Responda em português do Brasil.
 | Criar na Unreal e exportar | `references/unreal.md` |
 | Enviar, montar e testar no Roblox | `references/roblox.md` |
 | Direção de arte e orçamento | `references/arte-e-desempenho.md` |
+| Teoria: blending, overdraw, flipbook, ruído | `references/fundamentos.md` |
+| Montar impacto, explosão, aura, fumaça, rastro | `references/receitas.md` |
+| Algo deu errado | `references/problemas.md` |
 | Dados de um jogo específico | `projetos/` |
-| Problemas já resolvidos | `references/aprendizados.md` |
+| Histórico do que foi testado | `references/aprendizados.md` |
 
 ## Fluxo
 

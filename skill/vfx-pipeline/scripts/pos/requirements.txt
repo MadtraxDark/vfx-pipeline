@@ -1,0 +1,4 @@
+numpy
+scipy
+Pillow
+OpenEXR>=3.3

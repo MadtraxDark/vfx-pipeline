@@ -1,6 +1,7 @@
 """Monta o alfa das texturas exportadas da Unreal e grava as versoes finais.
 Uso: python montar_alfa.py PASTA_ENTRADA PASTA_SAIDA [prefixo, padrao vfx_]
-Grava PREFIXO_MAIUSCULO + nome + .png"""
+Grava PREFIXO_MAIUSCULO + nome + .png em PASTA_SAIDA, que deve ser outra pasta
+(no Windows, vfx_x.png e VFX_x.png sao o mesmo arquivo)."""
 import os
 import sys
 import numpy as np
@@ -8,11 +9,15 @@ from PIL import Image
 
 src, out = sys.argv[1], sys.argv[2]
 pre = sys.argv[3] if len(sys.argv) > 3 else 'vfx_'
+assert os.path.abspath(src) != os.path.abspath(out), 'PASTA_SAIDA deve ser diferente de PASTA_ENTRADA'
 os.makedirs(out, exist_ok=True)
 for n in ['detalhe', 'warp', 'clarao', 'anel', 'brasa']:
     a = np.array(Image.open(os.path.join(src, f'{pre}{n}.png')).convert('RGBA')).astype(np.float32)
     if n in ('detalhe', 'warp'):
         a[..., 3] = 255
+        # 0,5 (128) = sem deslocamento; perto de 188 indica gamma sRGB aplicado no export
+        if n == 'warp' and not all(90 < a[..., i].mean() < 165 for i in (0, 1)):
+            print('AVISO: warp com R/G longe de 128; confira o gamma do export', file=sys.stderr)
     else:
         g = a[..., 0] / 255
         h, w = g.shape
