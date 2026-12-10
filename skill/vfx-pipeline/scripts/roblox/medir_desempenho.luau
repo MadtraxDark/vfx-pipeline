@@ -1,5 +1,6 @@
 -- Rodar no Client, em Play, com a camera apontada para (0,300,0) (veja comparar_quadros.luau).
--- Espera um ModuleScript "VFX" com a funcao Impacto(posicao, escala, versao) e um pool interno.
+-- Espera um ModuleScript "VFX" com a funcao Impacto(posicao, escala, versao) e um pool interno
+-- (como scripts/roblox/VFX.luau).
 -- Ajuste PASTA, FUNCAO e ANCORA por projeto.
 local pasta = game.ReplicatedStorage.VFX
 local FUNCAO = "Impacto"
@@ -8,8 +9,8 @@ local RS = game:GetService("RunService")
 local Stats = game:GetService("Stats")
 
 -- Falha logo se as Stats nao puderem ser lidas, em vez de reportar 0 ms.
--- A doc oficial nao informa a unidade de Render*FrameTime; o script assume segundos.
--- Confira os valores contra o MicroProfiler antes de confiar nos ms.
+-- Render*FrameTime vem em segundos (testado). GPU perto de 1/FPS em todos os cenarios
+-- indica espera, nao custo: confirme no MicroProfiler.
 assert(pcall(function()
 	return Stats.RenderGPUFrameTime + Stats.RenderCPUFrameTime
 end), "nao foi possivel ler Stats.RenderGPUFrameTime/RenderCPUFrameTime")
@@ -19,7 +20,7 @@ local function medir(versao)
 	modulo.Parent = pasta
 	local vfx = versao and require(modulo)
 	local soma, gpu, cpu, n, acc, i, t = 0, 0, 0, 0, 0, 0, 0
-	local con = RS.RenderStepped:Connect(function(dt)
+	local con = RS.Heartbeat:Connect(function(dt) -- Heartbeat: nao segura o quadro como RenderStepped
 		t += dt
 		acc += dt
 		if vfx then

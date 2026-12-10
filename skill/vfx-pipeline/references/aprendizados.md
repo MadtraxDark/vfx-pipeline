@@ -2,6 +2,20 @@
 
 Situação: `testado`, `lido em fonte` ou `suposição`.
 
+## 2026-12-10 (revisão com skills de Roblox e Unreal, testes pelos MCPs)
+- testado: `VFX.luau` em Play com modelos de teste: teto, reuso, corte por distância,
+  versão desconhecida cai em V1, escala 2.
+- testado: `comparar_quadros.luau` (30 emissores congelados) e `medir_desempenho.luau`
+  (versão com Heartbeat) rodam sem erro no Client.
+- testado: `Stats.Render*FrameTime` em segundos; nesta sessão a GPU deu ~17 ms até no
+  cenário vazio, ou seja, espera e não custo.
+- testado: `UserInputService.PreferredInput` e `ParticleFlipbookLayout.Custom` existem no
+  Studio 0.750; padrões do beta conferem.
+- testado: Vector3 com NaN passa em `Magnitude > 100`; `v ~= v` detecta.
+- testado: `ProgrammaticToolset` da Unreal não importa `unreal`; `LogsToolset.GetLogEntries` funciona.
+- não executado: `VFXCliente.client.luau`, o exemplo de validação no servidor e as mudanças
+  em `exportar_atlas.py`.
+
 ## 2026-12-10
 - testado: `montar_alfa.py` e `flipbook_do_atlas.py` com entradas sintéticas (`test_pos.py`).
 - testado (lendo o código): o servidor de texturas procurava `*_final.png`, nome que nenhum

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-10 (revisão com skills e MCPs)
+- Novos: `scripts/roblox/VFX.luau` (pool testado em Play) e `VFXCliente.client.luau`.
+- `roblox.md`: onde o script de cliente roda, detecção de celular por `PreferredInput`,
+  validação no servidor, unidade de `Stats` e alerta sobre GPU medindo espera.
+- `unreal.md`: ferramentas do MCP úteis, limites do `ProgrammaticToolset`, receita de
+  toolset Python, mapa Niagara → Roblox, aviso antes de `gerar_texturas.py`.
+- `problemas.md`: `RefreshTools`, porta ocupada, PIE, proxy e GPU.
+- `medir_desempenho.luau` dispara em `Heartbeat`; `exportar_atlas.py` falha com exceção.
+
 ## 2026-12-10 (revisão)
 - Corrigido: `servir_texturas.py` não achava os arquivos gerados; agora serve
   `Saved/VFXExport/final/VFX_*.png`.

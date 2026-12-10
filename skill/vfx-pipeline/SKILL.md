@@ -43,7 +43,8 @@ Responda em português do Brasil.
 6. **Montar uma versão nova**, sem apagar a anterior (`Nome`, `Nome_V2`, ...).
 7. **Comparar no Play** com quadros congelados (`scripts/roblox/comparar_quadros.luau`):
    antes, depois e depois sem recursos beta.
-8. **Medir** (`scripts/roblox/medir_desempenho.luau`) e ajustar.
+8. **Medir** (`scripts/roblox/medir_desempenho.luau`) e ajustar. Leia `get_console_output`
+   e relate erros e avisos novos.
 9. **Gravar a versão final no datamodel Edit** (mudanças feitas no Client somem ao parar).
 10. **Registrar o aprendizado** (abaixo) e lembrar o usuário de salvar o place.
 
