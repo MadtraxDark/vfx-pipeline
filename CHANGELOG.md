@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10 (toolset da Unreal)
+- Novo: `scripts/unreal/vfx_pipeline/` (toolset `VFXPipelineTools`: gerar texturas,
+  exportar textura, servir PNGs) com testes e `init_unreal.py`. Testado na 5.8.
+
 ## 2026-12-10 (revisão com skills e MCPs)
 - Novos: `scripts/roblox/VFX.luau` (pool testado em Play) e `VFXCliente.client.luau`.
 - `roblox.md`: onde o script de cliente roda, detecção de celular por `PreferredInput`,

@@ -32,29 +32,30 @@ Ferramentas úteis para este pipeline (`testado`: existem na 5.8 com All Toolset
 `ProgrammaticToolset.execute_tool_script` **não** roda os scripts do pipeline: o sandbox só
 importa `re, copy, datetime, math, json, time`, sem `unreal` (`testado`).
 
-## Rodar Python pelo MCP
-Nenhuma ferramenta padrão executa Python arbitrário; o caminho que funcionou é digitar no
-console do editor (`testado`):
+## Toolset do pipeline (caminho preferido)
+`scripts/unreal/vfx_pipeline/` + `scripts/unreal/init_unreal.py` viram ferramentas do MCP
+(`testado` na 5.8: 6 testes passaram e o servidor respondeu 200/404 por HTTP).
+1. Copie os dois para `PROJETO/Content/Python/` (peça autorização: mexe no projeto).
+2. Reinicie o editor; o `init_unreal.py` registra o toolset ao abrir.
+3. `describe_toolset` em `vfx_pipeline.toolset.VFXPipelineTools`:
+   - `generate_textures`: os cinco PNGs em `Saved/VFXExport/texturas` (recusa com PIE);
+   - `export_texture`: textura → `Saved/VFXExport/<file_name>` (PNG, EXR, TGA ou HDR);
+   - `serve_files` / `stop_serving`: `final/<prefixo>*.png` em `http://127.0.0.1:8765`.
+4. Testes: `AutomationTestToolset.DiscoverTests`, depois
+   `RunTestsByFilter` com `StartsWith:AI.Toolsets.VFXPipeline`.
+
+Depois de editar os `.py`, reinicie o editor (ou use `reload_remote.py` com Remote Execution
+ligado) e rode `DiscoverTests` com `bForceRediscover`.
+
+## Rodar Python pelo console (sem o toolset)
+Nenhuma ferramenta padrão executa Python arbitrário. Sem o toolset, digite no console do
+editor (`testado`; falha com a janela da Unreal minimizada, porque o Slate não a enxerga):
 1. `SlateInspectorToolset.Observe` com "" para obter as referências.
 2. `Click` no campo do console (foi `tb1` na janela principal; a ref muda).
 3. `Type` com `py "C:/.../script.py"` e `submit: false`.
 4. `PressKey` Enter. (`submit: true` já falhou.)
 5. Confirme com `LogsToolset.GetLogEntries` (`LogPython`, `VFX_`): faça o script emitir
    `unreal.log("VFX_... fim")`.
-
-**Melhor caminho, ainda não feito:** um toolset Python do projeto que exponha gerar texturas,
-exportar atlas e servir arquivos como ferramentas. Receita (skill `create-toolset`):
-1. Ligar **Developer Mode** em Project Settings > Plugins > Python e reiniciar
-   (gera `Intermediate/PythonStub/unreal.py` para consultar a API).
-2. Classe com `@unreal.uclass()` herdando `unreal.ToolsetDefinition`; cada ferramenta com
-   `@toolset_registry.tool_call` + `@staticmethod`, tipos anotados e docstring curta.
-3. Falha = exceção; retorno = dado (nunca `bool` de status).
-4. Registrar com `unreal.ToolsetRegistry.register_toolset_class` no `init_unreal.py` e rodar
-   `ModelContextProtocol.RefreshTools`.
-5. Testes com `ToolCallTestCase`, executados por `AutomationTestToolset`
-   (`DiscoverTests`, `RunTests`, `GetTestResults`).
-
-Mexe no projeto do usuário: peça autorização e backup antes.
 
 ## Do Niagara para o Roblox
 O efeito não roda na Unreal em jogo: o Niagara só serve para criar e assar. O que muda:

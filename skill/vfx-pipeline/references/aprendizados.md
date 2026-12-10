@@ -13,6 +13,11 @@ Situação: `testado`, `lido em fonte` ou `suposição`.
   Studio 0.750; padrões do beta conferem.
 - testado: Vector3 com NaN passa em `Magnitude > 100`; `v ~= v` detecta.
 - testado: `ProgrammaticToolset` da Unreal não importa `unreal`; `LogsToolset.GetLogEntries` funciona.
+- testado: toolset `VFXPipelineTools` na Unreal 5.8: registrado pelo `init_unreal.py` ao
+  reiniciar, 6/6 testes do `AutomationTestToolset`, `serve_files` devolveu 200 (PNG) e 404.
+- testado: com a janela da Unreal minimizada, o `SlateInspectorToolset` não vê nenhuma
+  janela e `CaptureEditorImage` falha; o console por Slate não serve nesse caso.
+- testado: o shell não grava nem apaga em `Documents` (proteção de pastas); a Unreal grava.
 - não executado: `VFXCliente.client.luau`, o exemplo de validação no servidor e as mudanças
   em `exportar_atlas.py`.
 
