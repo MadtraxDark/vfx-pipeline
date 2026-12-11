@@ -50,7 +50,8 @@ Situação: `testado`, `lido em fonte` ou `suposição`.
   a textura segue a UV sem emenda e o FBX reimportado mantém tamanho e eixo.
 - testado: `flipbook_anel` gera um atlas que o `flipbook_do_atlas.py` aceita sem mudança;
   mundo novo do Blender vem cinza e virava alfa (corrigido).
-- testado: EditableMesh + `CreateMeshPartAsync` monta a malha em Play sem upload;
+- testado: EditableMesh + `CreateMeshPartAsync` monta a malha sem upload (no Edit; em Play só
+  com "Allow Mesh / Image APIs" ligado, desligado em 2026-12-11: ver `niagara-tecnicas.md`);
   conversão de eixo e de V conferida; o verso não aparece; textura em MeshPart não brilha
   nem recorta alfa; ForceField brilha. Detalhes em `blender.md`.
 - lido em fonte: uiverse e Sculta não trazem nada específico de VFX (motivos em `blender.md`).

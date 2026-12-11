@@ -74,7 +74,10 @@ Reconfira antes de depender de um valor: a plataforma muda.
   - limite de 60.000 vértices e 20.000 triângulos;
   - orçamento de memória restrito no cliente;
   - em jogo publicado, só funciona com "Allow Mesh / Image APIs" ligado;
-  - `CreateMeshPartAsync(Content.fromObject(em))` funciona no Play sem upload [testado];
+  - `CreateMeshPartAsync(Content.fromObject(em))` funciona sem upload **no Edit**; em Play só
+    com "Allow Mesh / Image APIs" ligado: em 2026-12-11 no place de teste (opção desligada)
+    `AddVertex`/`AddColor` deram "EditableMesh is not accessible" no Client e no Server
+    [testado, ver `niagara-tecnicas.md`];
   - destrua o EditableMesh depois;
   - prefira os métodos em lote.
 - **EditableImage [doc]:**

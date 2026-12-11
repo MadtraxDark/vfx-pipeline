@@ -20,6 +20,9 @@ Cada vídeo de referência analisado acrescenta ou fecha linhas daqui. Prioridad
 | Escalar efeito inteiro (tamanho e tempo) | Qwinkle | A | **feito**: `Ajustes.escalar` (testado em Play) |
 | Textura animada em malha | Qwinkle, Wind 13,3 s | A | **feito**: `FlipbookMalha.luau` + `cortar_atlas.py` (testado em Play) |
 | Biblioteca de texturas do plugin VFX Studio (IDs prontos, flipbooks) | usuário | A | **feito (leitura e uso)**: `biblioteca-vfxstudio.md`; leitura em lote não testada |
+| Hit stop e quadro de clarão no impacto | Niagara/GDC | A | aberto: `niagara-tecnicas.md`, plano item 1 |
+| Onda de choque animada (Tween) testada em Play | `receitas.md` | A | aberto: só o visual parado foi testado |
+| Malha procedural com alfa por vértice | Niagara color ramp | B | bloqueado: exige "Allow Mesh / Image APIs" em Play |
 | Eventos de partícula (ao bater, nascer ou morrer dispara outro efeito) | Qwinkle | B | aberto: ParticleEmitter não avisa; exige partícula de Part/malha com script |
 | Seguir objeto com escolha do que herda (posição, giro) | Qwinkle | B | aberto |
 | Distorção de ar | Qwinkle | B | aberto: no Roblox só Glass/refração fraca; investigar |
