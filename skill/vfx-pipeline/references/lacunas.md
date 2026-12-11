@@ -15,10 +15,10 @@ Cada vídeo de referência analisado acrescenta ou fecha linhas daqui. Prioridad
 | Feixes saindo das frestas (Beams verticais de vida curta) | Wind 13,8 s | B | aberto |
 | Malha de crescente com textura | Wind 50 s | B | aberto: falta a forma em `malhas_vfx.py` |
 | Trails em espiral (tornado) | Wind 21–26 s | B | aberto: attachments girando num Model |
-| Transição de tom de cena com volta garantida | VFX PRo, relâmpago | B | **feito**: `Ajustes.tela` (não testado em Play) |
-| Curva para NumberSequence (editor de curva) | Qwinkle | A | **feito**: `Ajustes.sequencia` (não testado em Play) |
-| Escalar efeito inteiro (tamanho e tempo) | Qwinkle | A | **feito**: `Ajustes.escalar` (não testado em Play) |
-| Textura animada em malha | Qwinkle, Wind 13,3 s | A | **feito**: `FlipbookMalha.luau` + `cortar_atlas.py` (corte testado; troca em Play não) |
+| Transição de tom de cena com volta garantida | VFX PRo, relâmpago | B | **feito**: `Ajustes.tela` (testado em Play) |
+| Curva para NumberSequence (editor de curva) | Qwinkle | A | **feito**: `Ajustes.sequencia` (testado em Play) |
+| Escalar efeito inteiro (tamanho e tempo) | Qwinkle | A | **feito**: `Ajustes.escalar` (testado em Play) |
+| Textura animada em malha | Qwinkle, Wind 13,3 s | A | **feito**: `FlipbookMalha.luau` + `cortar_atlas.py` (testado em Play) |
 | Eventos de partícula (ao bater, nascer ou morrer dispara outro efeito) | Qwinkle | B | aberto: ParticleEmitter não avisa; exige partícula de Part/malha com script |
 | Seguir objeto com escolha do que herda (posição, giro) | Qwinkle | B | aberto |
 | Distorção de ar | Qwinkle | B | aberto: no Roblox só Glass/refração fraca; investigar |

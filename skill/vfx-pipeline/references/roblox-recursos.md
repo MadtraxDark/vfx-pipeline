@@ -165,7 +165,7 @@ próprio.
   | Attachment | Position | — |
 
   Não mexe em Parts. Aplique numa cópia.
-- **Não testado em Play:** o Studio estava fechado nesta rodada.
+- **[testado]** em Play, 28 verificações: curvas, animar, cancelar, tela (cria e se destrói), escalar (valores batem) e entradas inválidas.
 
 ## Animação e tempo
 

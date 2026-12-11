@@ -96,7 +96,11 @@ técnica do plugin Qwinkle's Particles 2.
 - malha (onda de choque, corte, coluna): use este módulo, que dá textura animada com
   forma 3D.
 
-**Não testado:** a troca de `TextureID` em Play (o Studio estava fechado).
+**[testado]** em Play, 12 verificações:
+- Part: Decal criado, 4 quadros a 10 fps, para no fim, `laco`, `parar` idempotente, 2º `tocar` no mesmo alvo mantém 1 Decal, alvo tirado da árvore não vaza;
+- MeshPart: `TextureID` troca e volta ao original;
+- `SurfaceAppearance` é recusado;
+- captura mostra a imagem renderizada.
 
 ## Avaliados e não adotados
 - [uiverse](https://github.com/VynoxGames/claude-roblox-blender-skill-uiverse) (MIT):

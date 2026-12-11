@@ -13,7 +13,7 @@ Situação: `testado`, `lido em fonte` ou `suposição`.
   Isso confirma o caminho da skill: cliente, pool e teto.
 - feito: `Ajustes.luau` (sequencia, animar, tela, escalar), `FlipbookMalha.luau`,
   `pos/cortar_atlas.py` (testado em `test_pos.py`).
-- não testado: os dois Luau em Play (Studio fechado nesta rodada).
+- testado em Play: `Ajustes` 28 e `FlipbookMalha` 12 verificações, mais captura do flipbook em Part. Nenhum bug novo.
 
 ## 2026-12-11 (referências em vídeo e rachaduras no chão)
 - testado: `quadros.py` com vídeo sintético (pico do clarão em 1,000 s) e nos dois vídeos
