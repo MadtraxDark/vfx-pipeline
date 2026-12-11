@@ -19,6 +19,7 @@ Cada vídeo de referência analisado acrescenta ou fecha linhas daqui. Prioridad
 | Curva para NumberSequence (editor de curva) | Qwinkle | A | **feito**: `Ajustes.sequencia` (testado em Play) |
 | Escalar efeito inteiro (tamanho e tempo) | Qwinkle | A | **feito**: `Ajustes.escalar` (testado em Play) |
 | Textura animada em malha | Qwinkle, Wind 13,3 s | A | **feito**: `FlipbookMalha.luau` + `cortar_atlas.py` (testado em Play) |
+| Biblioteca de texturas do plugin VFX Studio (IDs prontos, flipbooks) | usuário | A | **feito (leitura e uso)**: `biblioteca-vfxstudio.md`; leitura em lote não testada |
 | Eventos de partícula (ao bater, nascer ou morrer dispara outro efeito) | Qwinkle | B | aberto: ParticleEmitter não avisa; exige partícula de Part/malha com script |
 | Seguir objeto com escolha do que herda (posição, giro) | Qwinkle | B | aberto |
 | Distorção de ar | Qwinkle | B | aberto: no Roblox só Glass/refração fraca; investigar |

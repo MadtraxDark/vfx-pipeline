@@ -102,6 +102,55 @@ técnica do plugin Qwinkle's Particles 2.
 - `SurfaceAppearance` é recusado;
 - captura mostra a imagem renderizada.
 
+## Cell Fracture (fragmentos de destruição)
+**[testado]** Blender 5.3.1, add-on `bl_ext.blender_org.cell_fracture`, operador
+`bpy.ops.object.add_fracture_cell_objects` chamado via MCP (`execute_blender_code`).
+Alvo: o objeto `Cube` (laje 40x40x2, o "Block" do pedido); testei cópias, original intacto.
+
+Parâmetros que importam: `source` ({'VERT_OWN'} usa vértices; `PARTICLE_OWN` usa partículas),
+`source_limit` (nº de células), `source_noise`, `cell_scale` (VETOR, ex. `(1,1,0.2)`;
+float dá erro), `recursion` + `recursion_source_limit` + `recursion_chance` (quebra as
+peças de novo), `margin`, `use_sharp_edges`, `use_interior_vgroup`, `collection_name`,
+`use_remove_original=False`. Passe `collection_name` ou as peças vão para a coleção da cena.
+
+| Teste | Peças | Faces | Tempo |
+|---|---|---|---|
+| 10 células | 10 | 71 | 0,5 s |
+| 100 | 100 | 1050 | 2,6 s |
+| 300 | 300 | 4100 | 13,7 s |
+| recursão 2 | 98 | 839 | 6,4 s |
+| 98 mil vértices de origem, 30 células | 30 | 252 | 5,6 s (0,96 s após Decimate 10%) |
+
+- **Qualidade:** células de Voronoi planas e bem formadas; volume total conservado
+  (3198,6 de 3200). Cada peça tem poucas faces (7–14), boa para Roblox.
+- **Controle fraco:** `VERT_OWN` agrupa células onde há vértices (bordas), e o tamanho varia
+  muito (razão maior/menor de 16x a 400x; com `source_noise` ou recursão pode gerar
+  lascas quase nulas). Para distribuição uniforme use partículas ou pontos próprios.
+- **Cuidado:** malhas com muitos vértices ficam lentas (aplique Decimate antes); arestas
+  não-manifold aparecem nas peças (~2 por peça), então confira antes de exportar.
+- **Física:** 100 peças viram Rigid Body em um comando; 72 quadros simularam em 0,85 s.
+  Serve para assar o movimento e exportar poses.
+- **Geometry Nodes:** `Collection Info` com `Separate Children` entrega as 100 peças como
+  instâncias (testado), prontas para Rotate/Scale Instances com ruído.
+- **No Roblox Studio [testado]:** 5 peças (12–24 triângulos cada) montadas com
+  `AssetService:CreateEditableMesh` + `CreateMeshPartAsync` a partir de vértices
+  relativos ao centro da peça (Blender (x,y,z) vira Roblox (x,z,-y)). Tamanhos batem com
+  o Blender (laje de 2 studs de espessura; 1 unidade do Blender = 1 stud). Montar leva
+  0,08 s. Em Play, no **Server**, soltas de 10 studs sobre um chão, elas caíram, colidiram
+  e pararam (velocidade 0, assentadas sobre a espessura certa). O pivô fica no centro do
+  volume, então `Position` e rotação funcionam direto.
+- **Armadilhas do Roblox:** OBJ e FBX locais via `rbxasset://` não carregam em
+  `CreateMeshPartAsync` ("Failed to load mesh asset"); sem upload só o caminho do
+  EditableMesh funciona. Mudar `Anchored` pelo datamodel **Client** não simula nada
+  (a física é do Server).
+- **Não testado:** upload real e Import 3D do FBX (escala e pivô), UV e textura nas peças
+  (descartei UV no teste), `PARTICLE_OWN`, as 40 peças juntas (só 5 foram montadas),
+  custo de GPU/CPU com muitas peças, celular.
+
+Quando usar: fragmentos de laje, parede, pedra, vidro ou gelo (`Superficie.fragmentar`
+com malhas prontas, estilhaços de quebra). Não use para rachadura fina (use rachadura
+procedural) nem para poeira ou lascas pequenas (partículas).
+
 ## Avaliados e não adotados
 - [uiverse](https://github.com/VynoxGames/claude-roblox-blender-skill-uiverse) (MIT):
   pipeline de criatura por Hunyuan3D (GPU 8 GB, licença com restrição regional).
