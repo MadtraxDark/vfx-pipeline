@@ -2,6 +2,36 @@
 
 Situação: `testado`, `lido em fonte` ou `suposição`.
 
+## 2026-12-11 (referências em vídeo e rachaduras no chão)
+- testado: `quadros.py` com vídeo sintético (pico do clarão em 1,000 s) e nos dois vídeos
+  do usuário (`analises/`).
+- testado: a rachadura do vídeo Wind é geometria. Há sombra, silhueta fora do plano e o
+  grid do chão continua nas placas. Ela surge sob um clarão de 2 a 3 quadros.
+- testado: `Superficie.luau` em Play, no Client, com chão próprio:
+  - 120 peças em 5,7 ms;
+  - limpeza total;
+  - pool robusto a peças destruídas por fora (detecção por `Destroying`; `pcall` em
+    `Parent = nil` não detecta);
+  - Texture copiada com offset alinhado;
+  - Terrain lê a cor por `GetMaterialColor`;
+  - a grama cobre frestas.
+- testado: 22° e espessura 1,2 parecem anel de pedras; 11° e 0,7 com irregularidade
+  parecem chão quebrado. O disco escuro deve parar na borda interna do anel de fora.
+- lido em fonte: módulos de cratera do DevForum (raycast, cópia de Material e Color, anel
+  e Tween) não copiam Texture nem MaterialVariant. Nenhum usa EditableMesh. Fatos de API
+  das páginas oficiais estão em `roblox-recursos.md`.
+- lido em fonte (código no place): estudo do relâmpago em `estudos/relampago.md`. A
+  conversa original não estava acessível.
+- testado: `CameraShake.luau` em Play:
+  - pico 0,89 em 150 ms;
+  - FOV 70 → 72,1 → 70 no fim;
+  - desliga sozinho;
+  - a 500 studs não treme.
+- não testado:
+  - chão inclinado;
+  - celular;
+  - medição de GPU da cratera.
+
 ## 2026-12-11 (Blender no pipeline)
 - testado: `malhas_vfx.py` no Blender 5.3.1 pelo MCP: quatro malhas passam nos asserts,
   a textura segue a UV sem emenda e o FBX reimportado mantém tamanho e eixo.

@@ -69,3 +69,31 @@ Sequência de quadros numa só textura
 - Textura de cor é sRGB; máscara e vetor são dados lineares.
 - Tonemap `1 - exp(-x*k)` comprime valores HDR para 0 a 1 sem corte duro.
 - Textura em branco e cinza + `Color` no emissor reaproveita um asset em várias paletas.
+
+## Técnicas de estúdio (Niagara, Unity, Houdini) adaptadas ao Roblox
+- **Timing em quatro tempos:**
+  - antecipação (200 a 500 ms, energia entrando ou sucção);
+  - impacto curto (50 a 100 ms, valor extremo);
+  - hold ou energia saindo (300 a 600 ms);
+  - dissipação longa (1 a 3 s).
+  O impacto vende mais quando é precedido por um quadro de contraste (vazio ou escuro).
+- **Esconda a troca:** um clarão de 2 a 3 quadros cobre a geometria aparecendo
+  (cratera, placas, malha). O olho não vê o "pop".
+- **Camadas por frequência:**
+  - grande: forma e silhueta, com malha ou flipbook grande;
+  - médio: ondas, anéis, fumaça;
+  - pequeno: faíscas, poeira, brasas.
+  Cada uma tem velocidade e vida diferentes.
+- **Valor antes de cor:**
+  - núcleo quase branco, corpo saturado, borda escura ou fria;
+  - teste a silhueta em cinza.
+- **Malha com UV rolando:** um anel, cone ou cilindro aberto com textura deslizando dá
+  forma 3D que partícula não dá. No Roblox, a malha vem do Blender (`malhas_vfx.py`) e o
+  movimento vem de Beam `TextureSpeed` ou de Tween/troca de textura.
+- **Fratura Voronoi (Houdini, Blender Cell Fracture):**
+  - no Roblox, para VFX passageiro, placas simples copiando o chão já enganam;
+  - Voronoi só compensa em close de objeto quebrando.
+- **Ruído e flowmap (Substance, Niagara):**
+  - deformam a textura no tempo;
+  - no Roblox: Warp e Detail no beta (`recursos-particulas.md`) ou flipbook pré-gerado.
+
