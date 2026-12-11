@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026-12-11 (Blender)
+- Novo: `scripts/blender/malhas_vfx.py` (anel, corte, cone e cúpula com UV para textura;
+  FBX e JSON; flipbook de malha no formato do Niagara Baker).
+- Novo: `scripts/roblox/malha_editavel.luau` (testa a malha no Studio sem upload).
+- Nova referência `blender.md`: qual ferramenta para cada asset, resultados no Roblox e
+  avaliação dos repositórios uiverse e Sculta (não adotados).
+
+## 2026-12-10 (qualidade das texturas)
+- Texturas refeitas após inspeção visual e teste em partícula: detalhe, clarao, anel e
+  brasa; `montar_alfa.py` recentra o warp e não aplica mais ganho na brasa.
+- O shader virou arquivo único (`vfx_pipeline/gerador.hlsl`).
+- Novo: `scripts/pos/inspecionar.py` (folha de contato e métricas).
+- Referências: como aprovar texturas, testar no Roblox sem upload e projetar para
+  erosão, Detail e Warp.
+
+## 2026-12-10 (toolset da Unreal)
+- Novo: `scripts/unreal/vfx_pipeline/` (toolset `VFXPipelineTools`: gerar texturas,
+  exportar textura, servir PNGs) com testes e `init_unreal.py`. Testado na 5.8.
+
+## 2026-12-10 (revisão com skills e MCPs)
+- Novos: `scripts/roblox/VFX.luau` (pool testado em Play) e `VFXCliente.client.luau`.
+- `roblox.md`: onde o script de cliente roda, detecção de celular por `PreferredInput`,
+  validação no servidor, unidade de `Stats` e alerta sobre GPU medindo espera.
+- `unreal.md`: ferramentas do MCP úteis, limites do `ProgrammaticToolset`, receita de
+  toolset Python, mapa Niagara → Roblox, aviso antes de `gerar_texturas.py`.
+- `problemas.md`: `RefreshTools`, porta ocupada, PIE, proxy e GPU.
+- `medir_desempenho.luau` dispara em `Heartbeat`; `exportar_atlas.py` falha com exceção.
+
 ## 2026-12-10 (revisão)
 - Corrigido: `servir_texturas.py` não achava os arquivos gerados; agora serve
   `Saved/VFXExport/final/VFX_*.png`.

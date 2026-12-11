@@ -1,6 +1,6 @@
 ---
 name: vfx-pipeline
-description: Pipeline de VFX para jogos, da Unreal/Niagara ao Roblox via MCP. Use sempre que o pedido envolver efeito visual, partículas, flipbook, textura de VFX, Detail/Warp/AlphaErosion ou desempenho de VFX.
+description: Pipeline de VFX para jogos, da Unreal/Niagara e do Blender ao Roblox via MCP. Use sempre que o pedido envolver efeito visual, partículas, flipbook, textura de VFX, malha de efeito (onda de choque, corte, feixe, escudo), Detail/Warp/AlphaErosion ou desempenho de VFX.
 ---
 
 # Pipeline de VFX
@@ -12,7 +12,8 @@ Responda em português do Brasil.
 
 1. Leia `references/aprendizados.md`. Se o repositório `vfx-pipeline` estiver
    acessível (pasta no PC ou GitHub), leia a cópia de lá: ela é mais nova que a desta skill.
-2. Confira os dois MCPs com uma chamada real (`list_roblox_studios`, `list_toolsets`).
+2. Confira os MCPs com uma chamada real (`list_roblox_studios`, `list_toolsets` e, se for
+   usar o Blender, `get_objects_summary`).
    O status "failed" já apareceu com o MCP funcionando.
 3. Veja o modo do Studio. Se o usuário estiver em Play, não interrompa sem avisar.
 4. Reverifique o que muda com o tempo (estado do beta, propriedades, limites).
@@ -25,6 +26,7 @@ Responda em português do Brasil.
 |---|---|
 | Detail, Warp, Alpha Erosion | `references/recursos-particulas.md` |
 | Criar na Unreal e exportar | `references/unreal.md` |
+| Malha de efeito, flipbook de malha (e qual ferramenta usar) | `references/blender.md` |
 | Enviar, montar e testar no Roblox | `references/roblox.md` |
 | Direção de arte e orçamento | `references/arte-e-desempenho.md` |
 | Teoria: blending, overdraw, flipbook, ruído | `references/fundamentos.md` |
@@ -37,13 +39,16 @@ Responda em português do Brasil.
 
 1. **Inspecionar** o efeito atual no Studio e capturar o "antes".
 2. **Definir a leitura** do efeito: o que o jogador precisa entender em 0,1 s.
-3. **Produzir na Unreal** (Niagara + material procedural) só o que as texturas atuais não dão.
-4. **Pós-processar** (alfa, tonemap, borda) e olhar a imagem antes de enviar.
+3. **Produzir** só o que as texturas atuais não dão: texturas e flipbooks de simulação na
+   Unreal (Niagara + material procedural); malhas e flipbooks de malha no Blender.
+4. **Pós-processar** (alfa, tonemap, borda), gerar a folha com `scripts/pos/inspecionar.py`,
+   olhar a imagem e testar em partícula sem upload (`references/roblox.md`).
 5. **Enviar** ao Roblox. Upload é permanente: confira o arquivo e diga para qual conta vai.
 6. **Montar uma versão nova**, sem apagar a anterior (`Nome`, `Nome_V2`, ...).
 7. **Comparar no Play** com quadros congelados (`scripts/roblox/comparar_quadros.luau`):
    antes, depois e depois sem recursos beta.
-8. **Medir** (`scripts/roblox/medir_desempenho.luau`) e ajustar.
+8. **Medir** (`scripts/roblox/medir_desempenho.luau`) e ajustar. Leia `get_console_output`
+   e relate erros e avisos novos.
 9. **Gravar a versão final no datamodel Edit** (mudanças feitas no Client somem ao parar).
 10. **Registrar o aprendizado** (abaixo) e lembrar o usuário de salvar o place.
 

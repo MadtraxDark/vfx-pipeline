@@ -4,7 +4,11 @@
 |---|---|---|
 | MCP aparece "failed" | status desatualizado | faça uma chamada real antes de concluir |
 | "fetch failed" na Unreal | editor fechado | reabrir e `ModelContextProtocol.StartServer` |
-| MCP da Unreal sem ferramentas | falta o plugin All Toolsets | ligar e reiniciar |
+| MCP da Unreal sem ferramentas | registro desatualizado ou falta o plugin All Toolsets | `ModelContextProtocol.RefreshTools`; se continuar, ligar o plugin no `.uproject` e reiniciar |
+| "Failed to listen on port" | porta 8000 ocupada | `ModelContextProtocol.StartServer 8001` e `GenerateClientConfig ClaudeCode` |
+| Chamadas da Unreal travam ou falham | compilação, carregamento de nível ou PIE | esperar; `IsPIERunning` e `StopPIE` |
+| Conexão `unreal-mcp-proxy` sem ferramentas | proxy ainda reconectando | testar com uma chamada só de leitura antes de concluir que o editor caiu |
+| GPU ≈ 17 ms em todos os cenários | `RenderGPUFrameTime` medindo espera | comparar na mesma rodada; MicroProfiler |
 | `submit: true` não executa o console | falha conhecida | `submit: false` e depois Enter |
 | Quadros avulsos do Baker sem PNG | export não gerou | exportar o atlas em EXR |
 | Textura sem alfa | export do render target | rodar `montar_alfa.py` |

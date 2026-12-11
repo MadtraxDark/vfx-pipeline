@@ -58,10 +58,16 @@ NumberSequence aceita até 20 pontos. Em script: `e.DetailContent = Content.from
 Valores que funcionaram: Warp 0,2 a 3 (crescendo com a idade); erosão 0 até 30-55% da
 vida e depois 0,8-0,95; rolagem 0,3-1,2; DetailSize 1,4-1,8.
 
-## Projetar a textura para cada recurso (`suposição`)
-- **Erosão** precisa de alfa em degradê. Alfa binário (0 ou 1) some de uma vez.
-- **Warp** precisa de ruído suave e tileável. Ruído fino vira chuvisco.
-- **Detail** precisa ser tileável nos dois eixos, porque vai rolar.
+## Projetar a textura para cada recurso
+- **Erosão** precisa de alfa em degradê (`testado`): com o miolo saturado, erosão 0,8
+  ainda mostrava um bloco sólido; sem saturação, rasga em pedaços.
+- **Detail** substitui a cor (`testado`): textura quase branca lava a partícula. Use base
+  escura com veios claros. A cor ainda é multiplicada por `Color`: base escura com `Color`
+  laranja fica vermelha; para manter a cor do detalhe, use `Color` branco.
+- **Warp** (`testado`, com o warp procedural em quadro parado): força 0,35 ondula o anel,
+  1 já enrola bem, 3 desfaz a silhueta.
+- **Warp** precisa de ruído suave e tileável (`suposição`). Ruído fino vira chuvisco.
+- **Detail** precisa ser tileável nos dois eixos, porque vai rolar (`suposição`).
 
 ## Custo
 - 2x dados de vértice por partícula nos emissores que usam os recursos. Os demais seguem

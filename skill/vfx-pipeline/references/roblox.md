@@ -19,9 +19,19 @@ Fora do MCP, a [Assets API](https://create.roblox.com/docs/cloud/guides/usage-as
   ([visão geral](https://create.roblox.com/docs/projects/assets)).
 
 ## Estrutura recomendada
-- Uma pasta `VFX` em ReplicatedStorage com `Modelos/` (um Attachment por versão), um
-  ModuleScript `VFX` com pool e teto de efeitos ativos, um script de cliente e um
-  UnreliableRemoteEvent.
+Uma pasta `VFX` em ReplicatedStorage com:
+- `Modelos/`: um Attachment por versão (`Efeito`, `Efeito_V2`), emissores com `Enabled = false`;
+- `VFX` (ModuleScript): `scripts/roblox/VFX.luau`, com pool, teto, corte por distância e escala;
+- `VFXCliente` (**Script com `RunContext = Client`**): `scripts/roblox/VFXCliente.client.luau`.
+  Um `LocalScript` em ReplicatedStorage não executa; a alternativa é um `LocalScript` em
+  StarterPlayerScripts;
+- `Tocar` (UnreliableRemoteEvent).
+
+O módulo e o fluxo servidor → cliente foram `testados` em Play (2026-12-10): teto de 24,
+reuso do pool, impacto a 1000 studs ignorado, versão desconhecida cai em V1, escala 2
+dobra `Size` e `Speed`.
+
+Regras:
 - Quantidades por atributo (`EmitCount`, `EmitCountMobile`) em vez de valores no código.
 - O servidor só avisa **o quê e onde**; o cliente cria as partículas.
 - UnreliableRemoteEvent: pacote acima de 1000 bytes é descartado e a entrega não é
@@ -30,66 +40,31 @@ Fora do MCP, a [Assets API](https://create.roblox.com/docs/cloud/guides/usage-as
 - Pré-carregue texturas de impacto com `ContentProvider:PreloadAsync` para o primeiro
   efeito não sair em branco.
 
-### Exemplo de módulo com pool (não executado)
-Atende o contrato de `scripts/roblox/medir_desempenho.luau`. `escala` fica sem uso:
-`Size` é NumberSequence e precisaria ser recalculado por emissor.
+- Celular: `UserInputService.PreferredInput == Enum.PreferredInput.Touch`. `TouchEnabled`
+  é verdadeiro em notebook com tela de toque.
+- Guarde emissores e valores-base ao clonar; não chame `GetChildren()` a cada impacto.
+
+### Disparo pelo servidor
+O servidor chama `Tocar:FireAllClients(posicao, escala, versao)`. Se o **cliente** puder
+pedir um efeito (tiro do próprio jogador, por exemplo), valide no servidor antes de repassar:
 
 ```lua
---!strict
-local UserInputService = game:GetService("UserInputService")
-local MODELOS = script.Parent:WaitForChild("Modelos")
-local TETO = 24
-local NOMES: { [string]: string } = { V1 = "Efeito", V2 = "Efeito_V2" }
-
-local livres: { [string]: { Attachment } } = {}
-local ativos = 0
-local ancora: Part? = nil
-
-local function pegarAncora(): Part
-	if ancora and ancora.Parent then
-		return ancora
-	end
-	local p = Instance.new("Part")
-	p.Name = "VFX_Ancora"
-	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
-	p.Transparency, p.Size, p.CFrame = 1, Vector3.one, CFrame.identity
-	p.Parent = workspace
-	ancora = p
-	return p
-end
-
-local VFX = {}
-
-function VFX.Impacto(posicao: Vector3, escala: number, versao: string?)
-	if ativos >= TETO then
-		return -- melhor perder um efeito que perder quadros
-	end
-	local nome = NOMES[versao or "V2"]
-	local lista = livres[nome] or {}
-	livres[nome] = lista
-	local a = table.remove(lista) or (MODELOS:FindFirstChild(nome) :: Attachment):Clone()
-	a.Position = posicao -- a ancora fica na origem
-	a.Parent = pegarAncora()
-	ativos += 1
-
-	local atributo = if UserInputService.TouchEnabled then "EmitCountMobile" else "EmitCount"
-	local vida = 0
-	for _, e in a:GetChildren() do
-		if e:IsA("ParticleEmitter") then
-			e:Emit((e:GetAttribute(atributo) or 1) :: number)
-			vida = math.max(vida, e.Lifetime.Max)
-		end
-	end
-
-	task.delay(vida, function()
-		ativos -= 1
-		a.Parent = nil
-		table.insert(lista, a)
-	end)
-end
-
-return VFX
+-- Servidor. Pedir: RemoteEvent que o cliente dispara.
+local ultimo: { [Player]: number } = {}
+Pedir.OnServerEvent:Connect(function(jogador: Player, posicao: unknown)
+	if typeof(posicao) ~= "Vector3" or posicao ~= posicao then return end -- tipo e NaN
+	local agora = os.clock()
+	if agora - (ultimo[jogador] or 0) < 0.05 then return end -- no maximo 20 por segundo
+	local raiz = jogador.Character and jogador.Character:FindFirstChild("HumanoidRootPart")
+	if not (raiz and raiz:IsA("BasePart")) or (raiz.Position - posicao).Magnitude > 100 then return end
+	ultimo[jogador] = agora
+	Tocar:FireAllClients(posicao)
+end)
+Players.PlayerRemoving:Connect(function(jogador) ultimo[jogador] = nil end)
 ```
+
+`posicao ~= posicao` detecta NaN: um Vector3 com NaN tem `Magnitude > 100` falso e passaria
+na checagem de distância (`testado`).
 
 ## Testar visualmente
 **No Edit** (rápido, pouco confiável):
@@ -108,12 +83,30 @@ return VFX
 
 Teste também sobre fundo claro e escuro: efeito aditivo some em céu claro.
 
+## Testar textura sem upload (`testado` no Studio 0.750)
+Upload é permanente. Antes dele, copie os PNGs para uma subpasta de
+`%LOCALAPPDATA%\Roblox\Versions\version-...\content\` (a versão que tem
+`RobloxStudioBeta.exe`) e use `rbxasset://SUBPASTA/arquivo.png` em `Texture`,
+`DetailContent` e `WarpContent`. Só existe naquele PC: apague a subpasta depois e nunca
+grave esse caminho no place.
+- Teste em Play, no datamodel Client: nada persiste.
+- Se o jogo controla a câmera, fixe a sua com `BindToRenderStep` em prioridade acima de
+  `Last`; atribuir `CurrentCamera.CFrame` uma vez é sobrescrito.
+- `Lifetime` longo, `Speed` 0 e `Emit(1)` congelam a partícula para a captura.
+
 ## Medir
 `scripts/roblox/medir_desempenho.luau` (Client): ~30 impactos por segundo, lê FPS,
-`Stats.RenderGPUFrameTime` e `RenderCPUFrameTime`. A
-[doc de Stats](https://create.roblox.com/docs/reference/engine/classes/Stats) não informa a
-unidade dessas duas; o script assume segundos, então confira no
-[MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler).
+`Stats.RenderGPUFrameTime` e `RenderCPUFrameTime`.
+- Unidade: segundos (`testado`: CPU de render 0,0029 com quadro de 0,0167). A
+  [doc de Stats](https://create.roblox.com/docs/reference/engine/classes/Stats) não informa.
+- Se o tempo de GPU ficar perto de `1/FPS` (17 ms a 60 FPS) em todos os cenários, inclusive
+  o vazio, ele está medindo espera, não custo. Aconteceu em 2026-12-10; numa medição
+  anterior o vazio deu 0,4 ms. Compare só dentro da mesma rodada e confirme no
+  [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler)
+  (Ctrl+F6), onde o módulo aparece como `VFX.Impacto`.
+- Vazamento do pool: em F9 > Memory, `LuaHeap` ou `Instances` subindo com o jogo parado.
+- Depois do teste, leia `get_console_output` e relate erros e avisos novos.
+
 Para análise mais funda, carregue a skill `rbx-perf-profiling` do Studio.
 
 ## Níveis gráficos

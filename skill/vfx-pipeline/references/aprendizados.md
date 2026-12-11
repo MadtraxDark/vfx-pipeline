@@ -2,6 +2,50 @@
 
 Situação: `testado`, `lido em fonte` ou `suposição`.
 
+## 2026-12-11 (Blender no pipeline)
+- testado: `malhas_vfx.py` no Blender 5.3.1 pelo MCP: quatro malhas passam nos asserts,
+  a textura segue a UV sem emenda e o FBX reimportado mantém tamanho e eixo.
+- testado: `flipbook_anel` gera um atlas que o `flipbook_do_atlas.py` aceita sem mudança;
+  mundo novo do Blender vem cinza e virava alfa (corrigido).
+- testado: EditableMesh + `CreateMeshPartAsync` monta a malha em Play sem upload;
+  conversão de eixo e de V conferida; o verso não aparece; textura em MeshPart não brilha
+  nem recorta alfa; ForceField brilha. Detalhes em `blender.md`.
+- lido em fonte: uiverse e Sculta não trazem nada específico de VFX (motivos em `blender.md`).
+- não testado: Import 3D (upload), animação da onda de choque, SurfaceAppearance com
+  asset enviado, Unreal importando os FBX.
+
+## 2026-12-10 (validação visual das cinco texturas)
+- testado: as texturas passavam em tamanho e alfa, mas tinham defeitos visíveis em quatro
+  das cinco, mais viés no warp. Tabela em `unreal.md`.
+- testado: texturas corrigidas em partícula no Niagara (clarao, anel, brasa) e no
+  ParticleEmitter (as cinco, com Detail, Warp e AlphaErosion), antes e depois lado a lado.
+- testado: `rbxasset://` de uma subpasta do `content` do Studio carrega em `Texture`,
+  `DetailContent` e `WarpContent`, sem upload.
+- testado: o HLSL novo compila na UE 5.8.
+- testado: depois de reiniciar o editor, `generate_textures` com o HLSL novo deu PNGs a
+  menos de 1 nível (de 255) em média da porta numpy usada nos testes de partícula (no
+  detalhe, 0,82% dos pixels diferem mais de 10); 6/6 testes do toolset passaram.
+- não testado: rolagem e rotação animadas, celular, jogo publicado.
+
+## 2026-12-10 (revisão com skills de Roblox e Unreal, testes pelos MCPs)
+- testado: `VFX.luau` em Play com modelos de teste: teto, reuso, corte por distância,
+  versão desconhecida cai em V1, escala 2.
+- testado: `comparar_quadros.luau` (30 emissores congelados) e `medir_desempenho.luau`
+  (versão com Heartbeat) rodam sem erro no Client.
+- testado: `Stats.Render*FrameTime` em segundos; nesta sessão a GPU deu ~17 ms até no
+  cenário vazio, ou seja, espera e não custo.
+- testado: `UserInputService.PreferredInput` e `ParticleFlipbookLayout.Custom` existem no
+  Studio 0.750; padrões do beta conferem.
+- testado: Vector3 com NaN passa em `Magnitude > 100`; `v ~= v` detecta.
+- testado: `ProgrammaticToolset` da Unreal não importa `unreal`; `LogsToolset.GetLogEntries` funciona.
+- testado: toolset `VFXPipelineTools` na Unreal 5.8: registrado pelo `init_unreal.py` ao
+  reiniciar, 6/6 testes do `AutomationTestToolset`, `serve_files` devolveu 200 (PNG) e 404.
+- testado: com a janela da Unreal minimizada, o `SlateInspectorToolset` não vê nenhuma
+  janela e `CaptureEditorImage` falha; o console por Slate não serve nesse caso.
+- testado: o shell não grava nem apaga em `Documents` (proteção de pastas); a Unreal grava.
+- não executado: `VFXCliente.client.luau`, o exemplo de validação no servidor e as mudanças
+  em `exportar_atlas.py`.
+
 ## 2026-12-10
 - testado: `montar_alfa.py` e `flipbook_do_atlas.py` com entradas sintéticas (`test_pos.py`).
 - testado (lendo o código): o servidor de texturas procurava `*_final.png`, nome que nenhum
