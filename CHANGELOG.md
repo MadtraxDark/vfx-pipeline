@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-11 (ideias do Qwinkle's Particles 2)
+- Novo: `scripts/roblox/Ajustes.luau` (curva para NumberSequence, animar propriedades,
+  efeito de tela temporário, escalar efeito inteiro).
+- Novo: `scripts/roblox/FlipbookMalha.luau` (textura animada em MeshPart ou Part) e
+  `scripts/pos/cortar_atlas.py` (spritesheet para quadros, com teste).
+- `lacunas.md`: itens novos vindos da análise do plugin.
+
+## 2026-12-11 (referências em vídeo)
+- Novo: `scripts/analise/quadros.py` (curva de energia, folha de contato e recorte) com
+  teste.
+- Novo: `scripts/roblox/Superficie.luau` (cratera de placas que copiam o chão,
+  rachaduras que se propagam e detritos; pool com teto) e `CameraShake.luau`.
+- Novas referências:
+  - `superficie.md`, `roblox-recursos.md`, `avaliacao.md` (rubrica) e `lacunas.md`;
+  - `analises/` (Wind Moveset e VFX PRo);
+  - `estudos/relampago.md`.
+- `SKILL.md`: fluxo "Analisar uma referência". `fundamentos.md`: técnicas de estúdio.
+  `receitas.md`: pisão com cratera e efeito longo em fases.
+
 ## 2026-12-11 (Blender)
 - Novo: `scripts/blender/malhas_vfx.py` (anel, corte, cone e cúpula com UV para textura;
   FBX e JSON; flipbook de malha no formato do Niagara Baker).

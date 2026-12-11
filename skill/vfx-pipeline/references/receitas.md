@@ -26,6 +26,22 @@ de `references/blender.md` (duas faces), `Anchored`, sem colisão nem sombra:
 - giro lento em Y (o U corre em volta, então a textura parece correr).
 Testado só o visual parado (ForceField e Neon); a animação é `suposição`.
 
+## Pisão com cratera (ver `superficie.md`)
+1. **Antecipação** (0 a 450 ms): poeira em anel no chão (`ShapePartial` 1), pedrinhas
+   subindo e um disco translúcido no chão. Termine com 1 quadro sem efeito.
+2. **Impacto** (450 a 550 ms):
+   - clarão grande de 2 a 3 quadros;
+   - no mesmo quadro: `Superficie.cratera`, `Superficie.rachaduras(..., { inicio = raio })`,
+     `Superficie.detritos` e `CameraShake.impacto`.
+3. **Energia** (550 a 1050 ms): feixes curtos verticais saindo das frestas, faíscas
+   `VelocityParallel`.
+4. **Dissipação** (cerca de 3 s): as placas afundam e as frestas somem.
+
+## Efeito longo em fases (relâmpago, ultimate)
+Um relógio só: `BindToRenderStep` antes da câmera, fases por tempo desde o início
+(carga, golpes, resíduo). Rig reaproveitado e texturas pré-carregadas. ColorCorrection
+próprio do efeito, destruído no fim. Exemplo dissecado em `estudos/relampago.md`.
+
 ## Explosão
 Impacto ampliado, com o corpo em flipbook:
 - bola de fogo: 3-5 partículas, flipbook `Grid4x4` `OneShot`, vida 0,5-0,7, rotação aleatória;

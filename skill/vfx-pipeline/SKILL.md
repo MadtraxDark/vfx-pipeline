@@ -31,6 +31,12 @@ Responda em português do Brasil.
 | Direção de arte e orçamento | `references/arte-e-desempenho.md` |
 | Teoria: blending, overdraw, flipbook, ruído | `references/fundamentos.md` |
 | Montar impacto, explosão, aura, fumaça, rastro | `references/receitas.md` |
+| Propriedades e limites de cada recurso do Roblox | `references/roblox-recursos.md` |
+| Cratera, rachaduras e detritos no chão | `references/superficie.md` |
+| Aprovar um efeito (rubrica) | `references/avaliacao.md` |
+| O que a skill ainda não faz | `references/lacunas.md` |
+| Vídeos de referência já analisados | `references/analises/` |
+| Efeitos já feitos, dissecados | `references/estudos/` |
 | Algo deu errado | `references/problemas.md` |
 | Dados de um jogo específico | `projetos/` |
 | Histórico do que foi testado | `references/aprendizados.md` |
@@ -51,6 +57,35 @@ Responda em português do Brasil.
    e relate erros e avisos novos.
 9. **Gravar a versão final no datamodel Edit** (mudanças feitas no Client somem ao parar).
 10. **Registrar o aprendizado** (abaixo) e lembrar o usuário de salvar o place.
+
+## Analisar uma referência (vídeo do usuário)
+
+Faça isto a cada vídeo novo: é assim que a skill evolui.
+
+1. **Medir:** rode `scripts/analise/quadros.py energia`. Os picos de mudança marcam os
+   golpes.
+2. **Olhar:** gere uma folha geral a 1,5 fps e folhas de cada golpe a 15 a 20 fps, com
+   `--recorte` no detalhe. As saídas ficam fora do repositório.
+3. **Desconstruir:** monte uma tabela com quadro, ms, camada, técnica provável e
+   confiança. Separe geometria de textura: sombra, silhueta saindo do plano e luz mudando
+   indicam geometria.
+4. **Cruzar com a skill:** veja o que já existe (`receitas.md`, scripts) e o que falta.
+   O que falta vai para `references/lacunas.md`.
+5. **Pesquisar:** docs oficiais primeiro (`roblox-recursos.md`), depois a comunidade.
+   Truque de fórum só vale depois de testado.
+6. **Prototipar:**
+   - use um isolamento: pasta própria no Client durante o Play ou um place de teste;
+   - use uma câmera presa;
+   - sem upload.
+7. **Comparar:**
+   - capture o protótipo nos mesmos tempos relativos da referência;
+   - dê nota pela rubrica (`avaliacao.md`);
+   - meça o desempenho.
+8. **Registrar:**
+   - análise em `references/analises/NOME.md` (só texto);
+   - técnica na referência certa;
+   - lacuna fechada ou aberta;
+   - entrada em `aprendizados.md`.
 
 ## Regras de trabalho
 

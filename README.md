@@ -14,6 +14,10 @@ A pasta `skill/vfx-pipeline/` traz a skill: instruções (`SKILL.md`), referênc
 | [Unreal](skill/vfx-pipeline/references/unreal.md) | MCP, Baker, texturas, pós-processamento |
 | [Roblox](skill/vfx-pipeline/references/roblox.md) | upload, estrutura, teste |
 | [Blender](skill/vfx-pipeline/references/blender.md) | malhas de efeito, flipbook de malha |
+| [recursos do Roblox](skill/vfx-pipeline/references/roblox-recursos.md) | propriedades e limites, com situação de cada fato |
+| [superfície](skill/vfx-pipeline/references/superficie.md) | cratera, rachaduras, detritos |
+| [avaliação](skill/vfx-pipeline/references/avaliacao.md) e [lacunas](skill/vfx-pipeline/references/lacunas.md) | rubrica de aprovação e o que falta |
+| [análises](skill/vfx-pipeline/references/analises/) e [estudos](skill/vfx-pipeline/references/estudos/) | vídeos de referência e efeitos dissecados |
 | [problemas](skill/vfx-pipeline/references/problemas.md) | sintoma, causa, correção |
 | [aprendizados](skill/vfx-pipeline/references/aprendizados.md) | o que foi testado |
 
@@ -21,6 +25,7 @@ A pasta `skill/vfx-pipeline/` traz a skill: instruções (`SKILL.md`), referênc
 - Roblox Studio com MCP.
 - Unreal Engine 5.8 com os plugins Unreal MCP e All Toolsets.
 - Opcional: Blender 4.2+ com o add-on MCP, para malhas de efeito.
+- ffmpeg no PATH, para analisar vídeos de referência (`scripts/analise/quadros.py`).
 - Python 3 para o pós-processamento. Na pasta `skill/vfx-pipeline/scripts/pos`:
 
 ```powershell
