@@ -151,6 +151,33 @@ Quando usar: fragmentos de laje, parede, pedra, vidro ou gelo (`Superficie.fragm
 com malhas prontas, estilhaços de quebra). Não use para rachadura fina (use rachadura
 procedural) nem para poeira ou lascas pequenas (partículas).
 
+## Rig e animação de personagem: Studio ↔ Blender [testado 2026-12-11, R6]
+Fluxo montado e rodado de ponta a ponta com um R6 real, sem exportar arquivo e sem upload.
+
+| Etapa | Automático? | Como / limite |
+|---|---|---|
+| Exportar o personagem do Studio | **não** | não há API de exportação; File > Export do Studio só oferece glTF e OBJ (sem FBX), por menu manual |
+| Ler a malha de um asset por Luau | **não** | `CreateEditableMeshAsync` dá "no permission to load asset" (mesmo caso da imagem); só partes `Part` e Head sem asset têm forma conhecida |
+| Ler o rig por Luau | sim | `execute_luau`: partes (tamanho, CFrame) e `Motor6D` (Part0, Part1, C0, C1) em JSON |
+| Montar armature + skin no Blender | sim | ossos nos pivôs dos Motor6D (pivô = `Part0 * C0`; no R6 o quadril está em x=±1, a perna em ±0,5); caixas com 100% de peso no osso (skin rígido) |
+| Pesos automáticos / ajuste | sim | `parent_set(type='ARMATURE_AUTO')`; ajuste por código; pintura fina com pincel não |
+| FK e IK | sim | pose por quaternion no espaço do osso (`r3⁻¹ · R · r3`); IK por restrição (testado em rig de 3 ossos) |
+| Animação de teste (ciclo de caminhada de 1 s, 13 poses) | sim | braços ±40°, pernas ±35°, giro de tronco 6°, balanço vertical 0,12 |
+| Blender → Roblox | sim | por quadro, `delta = pose · rest⁻¹` em eixos Roblox (x, z, -y); no Luau: `Transform = (P0'·C0)⁻¹ · P1' · C1` com `P1' = O·delta·O⁻¹·rest` (O = origem no chão) |
+| Criar o `KeyframeSequence` | sim | `Pose` em hierarquia HumanoidRootPart > Torso > membros, `Pose.CFrame` = Transform |
+| Tocar com `Animator` | **não neste Play** | `RegisterActiveAnimationClip` só funciona em "Solo mode" (erro nos dois datamodels); sem isso a animação exige upload (permanente, pedir antes) |
+| Validar o movimento | sim (substituto) | aplicar `Motor6D.Transform` interpolado no cliente: braço ±0,3, perna ±0,5, tronco sobe 0,09; capturas mostram a caminhada |
+
+Armadilhas que custaram tempo:
+- um `local function D` sombreou a tabela de dados `D` no Luau (use nomes distintos);
+- o balanço do tronco saiu no eixo errado do osso Root (a posição de pose é no espaço do osso);
+- cópia manual de dados do Blender para o Luau erra: confira por simetria entre quadros
+  (a perna esquerda em t=0,083 e 0,417 deu +17,4° e em 0,583 deu -17,4°);
+- o R6 do Roblox não tem skin: cada parte é rígida, então "pesos" só valem para malha própria.
+Não testado: R15, malha com skin contínua, exportação de FBX/glTF do Studio para o Blender,
+`Animator` real (precisa de Solo mode ou upload), IK exportado (o Roblox só recebe ossos
+já assados).
+
 ## Avaliados e não adotados
 - [uiverse](https://github.com/VynoxGames/claude-roblox-blender-skill-uiverse) (MIT):
   pipeline de criatura por Hunyuan3D (GPU 8 GB, licença com restrição regional).
