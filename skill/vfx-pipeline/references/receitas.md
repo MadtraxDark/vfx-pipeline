@@ -17,6 +17,15 @@ LE = LightEmission.
 
 Total: 16 no PC. No celular, corte faíscas e brasas até 9.
 
+## Onda de choque com malha
+Alternativa à camada "anel" quando ela precisa de volume ou inclinação. Malha `anel`
+de `references/blender.md` (duas faces), `Anchored`, sem colisão nem sombra:
+- `Material` `ForceField` com textura tileável, ou `Neon` sem textura;
+- `TweenService`: `Size` ×1 → ×4 e `Transparency` 0,2 → 1 em 0,25 s, depois `Destroy`
+  ou volta ao pool;
+- giro lento em Y (o U corre em volta, então a textura parece correr).
+Testado só o visual parado (ForceField e Neon); a animação é `suposição`.
+
 ## Explosão
 Impacto ampliado, com o corpo em flipbook:
 - bola de fogo: 3-5 partículas, flipbook `Grid4x4` `OneShot`, vida 0,5-0,7, rotação aleatória;

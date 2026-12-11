@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 (Blender)
+- Novo: `scripts/blender/malhas_vfx.py` (anel, corte, cone e cúpula com UV para textura;
+  FBX e JSON; flipbook de malha no formato do Niagara Baker).
+- Novo: `scripts/roblox/malha_editavel.luau` (testa a malha no Studio sem upload).
+- Nova referência `blender.md`: qual ferramenta para cada asset, resultados no Roblox e
+  avaliação dos repositórios uiverse e Sculta (não adotados).
+
 ## 2026-12-10 (qualidade das texturas)
 - Texturas refeitas após inspeção visual e teste em partícula: detalhe, clarao, anel e
   brasa; `montar_alfa.py` recentra o warp e não aplica mais ganho na brasa.

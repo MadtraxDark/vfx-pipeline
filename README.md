@@ -13,12 +13,14 @@ A pasta `skill/vfx-pipeline/` traz a skill: instruções (`SKILL.md`), referênc
 | [recursos de partículas](skill/vfx-pipeline/references/recursos-particulas.md) | Detail, Warp, Alpha Erosion |
 | [Unreal](skill/vfx-pipeline/references/unreal.md) | MCP, Baker, texturas, pós-processamento |
 | [Roblox](skill/vfx-pipeline/references/roblox.md) | upload, estrutura, teste |
+| [Blender](skill/vfx-pipeline/references/blender.md) | malhas de efeito, flipbook de malha |
 | [problemas](skill/vfx-pipeline/references/problemas.md) | sintoma, causa, correção |
 | [aprendizados](skill/vfx-pipeline/references/aprendizados.md) | o que foi testado |
 
 ## Requisitos
 - Roblox Studio com MCP.
 - Unreal Engine 5.8 com os plugins Unreal MCP e All Toolsets.
+- Opcional: Blender 4.2+ com o add-on MCP, para malhas de efeito.
 - Python 3 para o pós-processamento. Na pasta `skill/vfx-pipeline/scripts/pos`:
 
 ```powershell

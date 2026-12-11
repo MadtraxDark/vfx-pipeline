@@ -2,6 +2,18 @@
 
 Situação: `testado`, `lido em fonte` ou `suposição`.
 
+## 2026-12-11 (Blender no pipeline)
+- testado: `malhas_vfx.py` no Blender 5.3.1 pelo MCP: quatro malhas passam nos asserts,
+  a textura segue a UV sem emenda e o FBX reimportado mantém tamanho e eixo.
+- testado: `flipbook_anel` gera um atlas que o `flipbook_do_atlas.py` aceita sem mudança;
+  mundo novo do Blender vem cinza e virava alfa (corrigido).
+- testado: EditableMesh + `CreateMeshPartAsync` monta a malha em Play sem upload;
+  conversão de eixo e de V conferida; o verso não aparece; textura em MeshPart não brilha
+  nem recorta alfa; ForceField brilha. Detalhes em `blender.md`.
+- lido em fonte: uiverse e Sculta não trazem nada específico de VFX (motivos em `blender.md`).
+- não testado: Import 3D (upload), animação da onda de choque, SurfaceAppearance com
+  asset enviado, Unreal importando os FBX.
+
 ## 2026-12-10 (validação visual das cinco texturas)
 - testado: as texturas passavam em tamanho e alfa, mas tinham defeitos visíveis em quatro
   das cinco, mais viés no warp. Tabela em `unreal.md`.
