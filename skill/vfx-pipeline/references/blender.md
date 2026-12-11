@@ -73,6 +73,31 @@ python scripts/pos/flipbook_do_atlas.py atlas.exr VFX_flip_anel.png
 resolução, view transform, objetos ocultos) volta ao estado anterior no fim.
 Cuidado: mundo novo do Blender vem cinza (0,05), o que vira alfa; o script zera.
 
+## Textura animada na própria malha (`FlipbookMalha.luau`)
+A MeshPart não tem flipbook. O jeito é trocar a imagem inteira a cada quadro, a mesma
+técnica do plugin Qwinkle's Particles 2.
+
+**Preparar:**
+1. Corte a spritesheet em quadros:
+   ```powershell
+   python scripts/pos/cortar_atlas.py VFX_flip.png quadros 4 --pular-vazios
+   ```
+2. Envie os quadros: cada um vira um asset. Upload é permanente: confirme antes.
+
+**Tocar:** `Flip.tocar(malha, ids, { fps = 24 })`.
+- Em MeshPart, troca `TextureID` e a UV da malha decide onde a imagem cai.
+- Em Part, troca Decals nas faces pedidas.
+- `Flip.preparar(ids)` pré-carrega os quadros. Chame no início da partida, não no golpe.
+
+**Custo:** são N imagens na memória. Use quadros pequenos (128 a 256) e poucos (8 a 16).
+
+**Quando usar:**
+- partícula: use o flipbook do ParticleEmitter;
+- malha (onda de choque, corte, coluna): use este módulo, que dá textura animada com
+  forma 3D.
+
+**Não testado:** a troca de `TextureID` em Play (o Studio estava fechado).
+
 ## Avaliados e não adotados
 - [uiverse](https://github.com/VynoxGames/claude-roblox-blender-skill-uiverse) (MIT):
   pipeline de criatura por Hunyuan3D (GPU 8 GB, licença com restrição regional).

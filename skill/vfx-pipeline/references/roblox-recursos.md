@@ -33,7 +33,7 @@ Reconfira antes de depender de um valor: a plataforma muda.
   - `VelocityPerpendicular`: fica deitada no plano (anel no chão, rachadura em partícula);
   - `FacingCameraWorldUp`: gira só em Y (chamas).
 - **Movimento [doc]:**
-  - `Drag`: segundos para a velocidade cair pela metade;
+  - `Drag`: taxa de freio exponencial (velocidade cai à metade a cada 1/Drag s; maior = freia mais rápido);
   - `Squash`: maior que 0 estica na vertical;
   - `ZOffset` em studs, positivo para a câmera: resolve partícula entrando em parede;
   - `LockedToPart` ou `VelocityInheritance = 1`: segue a peça que a emite.
@@ -132,6 +132,40 @@ Reconfira antes de depender de um valor: a plataforma muda.
   0,35 s (Quad Out). Atenue pela distância da câmera e respeite
   `GuiService.ReducedMotionEnabled` [testado no relâmpago].
 - **PointLight** acompanhando o impacto, com sombra só no PC [testado].
+
+## Ajustes de efeito (`scripts/roblox/Ajustes.luau`)
+
+As ideias vieram do plugin Qwinkle's Particles 2 (site lido em 2026-12-11). O código é
+próprio.
+
+- **`sequencia(curva, de, ate, pontos?, envelope?)`:** gera uma NumberSequence (2 a 20
+  pontos, o limite do Roblox) a partir de:
+  - `"sino"`, `"pulso"`;
+  - um nome de `EasingStyle` ou `{ estilo, direcao }`;
+  - uma função.
+  Substitui o editor de curva: `Size = sequencia("sino", 0, 4)` e
+  `Transparency = sequencia({ "Quad", "In" }, 0, 1)`.
+- **`animar(inst, { Prop = { de, ate, curva } }, duracao, fim?)`:**
+  - anima números e Color3 num único Heartbeat;
+  - devolve a função que cancela;
+  - para sozinho se a instância sair do jogo.
+  Serve para luz, Beam e qualquer propriedade sem Tween adequado.
+- **`tela(classe, alvo, duracao)`:** cria um ColorCorrection, Bloom, Blur ou
+  DepthOfField próprio, anima e destrói. É o flash do relâmpago generalizado.
+  - Respeite `GuiService.ReducedMotionEnabled` no chamador;
+  - no máximo 3 flashes por segundo.
+- **`escalar(raiz, tamanho, tempo?)`:** escala o efeito inteiro de uma vez, no lugar.
+
+  | Recurso | Escalado por `tamanho` | Escalado por `tempo` |
+  |---|---|---|
+  | ParticleEmitter | Size, Speed (÷tempo), Acceleration (÷tempo²) | Lifetime, Drag, RotSpeed, FlipbookFramerate, Rate |
+  | Beam | Width, CurveSize, TextureLength | TextureSpeed |
+  | Trail | MinLength, MaxLength | Lifetime |
+  | Luz | Range (até 60) | — |
+  | Attachment | Position | — |
+
+  Não mexe em Parts. Aplique numa cópia.
+- **Não testado em Play:** o Studio estava fechado nesta rodada.
 
 ## Animação e tempo
 

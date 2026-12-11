@@ -33,6 +33,12 @@ with tempfile.TemporaryDirectory() as tmp:
     assert f[0, :, 3].max() == 0, 'borda do quadro deveria ser transparente'
     assert f[768:, 768:, 3].max() == 0, '16o quadro deveria ser vazio'
 
+    # cortar: o flipbook acima tem 15 quadros cheios e 1 vazio
+    qs = os.path.join(tmp, 'quadros')
+    rodar('cortar_atlas.py', saida, qs, '4', '--pular-vazios')
+    assert sorted(os.listdir(qs)) == [f'quadro_{i:03d}.png' for i in range(1, 16)]
+    assert Image.open(os.path.join(qs, 'quadro_001.png')).size == (256, 256)
+
     # alfa: nomes de saida precisam bater com o prefixo que o servidor da Unreal procura
     ent, sai = os.path.join(tmp, 'ent'), os.path.join(tmp, 'sai')
     os.mkdir(ent)

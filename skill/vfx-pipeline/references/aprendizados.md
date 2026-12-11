@@ -2,6 +2,19 @@
 
 Situação: `testado`, `lido em fonte` ou `suposição`.
 
+## 2026-12-11 (ideias do Qwinkle's Particles 2)
+- lido em fonte: o plugin pago (qwinkleparticles2.com) usa partículas feitas de Part ou
+  malha, movidas por módulo no cliente:
+  - pool com teto de 1000;
+  - curvas com até 20 pontos;
+  - escalar tamanho e tempo juntos;
+  - flipbook em malha trocando Decals;
+  - efeitos de tela como emissores.
+  Isso confirma o caminho da skill: cliente, pool e teto.
+- feito: `Ajustes.luau` (sequencia, animar, tela, escalar), `FlipbookMalha.luau`,
+  `pos/cortar_atlas.py` (testado em `test_pos.py`).
+- não testado: os dois Luau em Play (Studio fechado nesta rodada).
+
 ## 2026-12-11 (referências em vídeo e rachaduras no chão)
 - testado: `quadros.py` com vídeo sintético (pico do clarão em 1,000 s) e nos dois vídeos
   do usuário (`analises/`).

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 (ideias do Qwinkle's Particles 2)
+- Novo: `scripts/roblox/Ajustes.luau` (curva para NumberSequence, animar propriedades,
+  efeito de tela temporário, escalar efeito inteiro).
+- Novo: `scripts/roblox/FlipbookMalha.luau` (textura animada em MeshPart ou Part) e
+  `scripts/pos/cortar_atlas.py` (spritesheet para quadros, com teste).
+- `lacunas.md`: itens novos vindos da análise do plugin.
+
 ## 2026-12-11 (referências em vídeo)
 - Novo: `scripts/analise/quadros.py` (curva de energia, folha de contato e recorte) com
   teste.
