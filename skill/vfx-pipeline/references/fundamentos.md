@@ -54,6 +54,11 @@ Sequência de quadros numa só textura
 - Deixe margem transparente entre quadros para o vizinho não vazar nos mipmaps.
 - `OneShot` distribui os quadros pela vida da partícula: bom para explosão.
 - A textura deve ser múltiplo exato da grade.
+- **Spritesheet x flipbook:** flipbook é uma sequência tocada em ordem; spritesheet é
+  qualquer arranjo de variantes na mesma textura. O olho acha padrão repetido e a ilusão
+  quebra: com 1 quadro todas as partículas parecem clones, com 4 variantes
+  (`FlipbookStartRandom`, taxa 0) a nuvem já parece orgânica
+  ([aula VFX Apprentice](https://www.youtube.com/watch?v=ZG_RUL9egl4), `lido em fonte`).
 
 ## Ruído, distorção e erosão
 - **Value noise:** valores aleatórios numa grade, interpolados com `f*f*(3-2*f)`.
@@ -90,6 +95,10 @@ Sequência de quadros numa só textura
 - **Malha com UV rolando:** um anel, cone ou cilindro aberto com textura deslizando dá
   forma 3D que partícula não dá. No Roblox, a malha vem do Blender (`malhas_vfx.py`) e o
   movimento vem de Beam `TextureSpeed` ou de Tween/troca de textura.
+- **Deslocamento de vértice (vertex offset):** o shader move os vértices da malha para
+  ondular água ou quebrar a forma. `lido em fonte`; no Roblox não há shader próprio, e a
+  malha por `EditableMesh` não edita vértices em Play sem a opção "Allow Mesh / Image APIs"
+  (ver `niagara-tecnicas.md`). Alternativa: animar a malha no Blender e usar flipbook.
 - **Fratura Voronoi (Houdini, Blender Cell Fracture):**
   - no Roblox, para VFX passageiro, placas simples copiando o chão já enganam;
   - Voronoi só compensa em close de objeto quebrando.
